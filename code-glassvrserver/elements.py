@@ -214,6 +214,7 @@ class HoverTooltip(QLabel):
         self._layout.setSpacing(6)
 
         self._text_label = QLabel()
+        self._text_label.setProperty("group", "label")
         self._text_label.setWordWrap(True)
         self._text_label.setStyleSheet(self._inner_style)
         self._text_label.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
@@ -366,6 +367,7 @@ class HoverTooltip(QLabel):
         caption_label = None
         if caption:
             caption_label = QLabel(caption)
+            caption_label.setProperty("group", "label")
             caption_label.setWordWrap(True)
             caption_label.setStyleSheet(self._inner_style)
             caption_label.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
@@ -377,6 +379,7 @@ class HoverTooltip(QLabel):
         by_label = None
         if by_text:
             by_label = QLabel(f"{by_text}" if not by_text.lower().startswith("by") else by_text)
+            by_label.setProperty("group", "label")
             by_label.setWordWrap(True)
             by_label.setStyleSheet(self._inner_style)
             by_label.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)

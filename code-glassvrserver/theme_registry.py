@@ -230,6 +230,19 @@ def apply_theme(theme_data):
             pseudo_str = ""
 
         group_name = group_base
+
+        # tooltip: styles ONLY the tooltip box itself. no forced transparent
+        # background/border, so the theme's background-color and border apply.
+        # the text inside uses the "label" group (see elements.HoverTooltip).
+        if group_name == "tooltip":
+            if not pseudo_str:
+                qss_rules.append(f"""
+                    QLabel[group="tooltip"] {{
+                        {qss_str}
+                    }}
+                """)
+            continue
+
         if pseudo_str:
             qss_rules.append(f"""
                 QPushButton[group="{group_name}"]{pseudo_str},

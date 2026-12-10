@@ -44,26 +44,29 @@ also position and rotation can be emulated independently for each device allowin
 # Advance Features:
 - 3D visualizer!
 - override tracking of other drivers
-- disable a device steamvr modes, useful for headsets that are tracked with external trackers like vive etc...
+- disable a device model, useful for headsets that are tracked with external trackers like vive etc...
 - change a device role, useful if youre using controllers as trackers and you wanna force specific ones to be left/right
+- override other controllers input and skeletal
 
 # Custom Hardware:
-and if thats not enough for you, you can also send data yourself with UDP or named pipes, 
-with more communication protocols coming soon like bluetooth and serial
+
+and if thats not enough for you, you can also send data yourself with UDP, named pipes, bluetooth and serial! 
 
 a common use case for this would be to build a custom controller with an arduino or esp32, lets say you only want to wire flex sensors and a gyro, you can use only the position part of the hand tracking or use a base station tracker and a joycon for the other inputs, or you wired everything and run out gpio ports? you could use 2 or more boards! like one for input and the other for skeletal, 
 index controller capacitive buttons are also supported so for full emulation youll need at least 9 digital and 9 analog ports, add 5 more analog for splay
 
-python examples for UDP and nammed pipes are available: https://github.com/DaniXmir/GlassVr/tree/master/examples/python
-with arduino coming later
+python examples for UDP and nammed pipes: https://github.com/DaniXmir/GlassVr/tree/master/examples
 
 ideally you would want to build your own driver but i can see some use cases where that would be kinda overkill, 
-like for prototyping or a fun weekend project, or you just scared of c++ lol
+like for prototyping or a fun weekend project, or you just scared of c++ ;P
+
+<img src=https://github.com/DaniXmir/GlassVr/blob/master/media/q3%20fingers.gif width="600">
+arduino/esp32 firmware: https://github.com/DaniXmir/GlassVr/tree/master/arduino
 
 # The Boring Technical Staff...
 the driver is composed of 2 parts(3 with the android app), python "server"/ui side and C++ driver side, 
 the python side isnt just a frontend, its used in some modes like hand tracking or controller input emulation with SDL3, 
-its sends its data via named pipes, these pipes can also be hijacked if you want to send custom data see examples: https://github.com/DaniXmir/GlassVr/tree/master/examples/python
+its sends its data via named pipes, these pipes can also be hijacked if you want to send custom data see examples: https://github.com/DaniXmir/GlassVr/tree/master/examples
 
 # Building:
 python ui: to build on windows clone the repo and run build.ps1 with
@@ -90,8 +93,6 @@ see examples: https://github.com/DaniXmir/GlassVr/tree/master/examples
 any help is welcome!
 
 # TODO:
- - option to emulate htc vive and oculus touch controllers(with maybe also steam frame controllers?)
- - bluetooth and serial communication
  - android app: add an option for 3dof only and improve video streaming, also add camera streaming
  - improve hand tracking, currently its very jittery and left right gets confused sometimes
 
